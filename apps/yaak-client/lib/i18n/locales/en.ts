@@ -189,17 +189,16 @@ export const en = {
       update_channel: "Update Channel",
       update_channel_desc: "Choose whether {appName} should use stable releases or beta releases.",
       update_behavior: "Update Behavior",
-      update_behavior_desc: "Choose whether updates are installed automatically or manually.",
       check_for_updates: "Check for updates",
       channel_stable: "Stable",
       channel_beta: "Beta",
       behavior_auto: "Automatic",
+      behavior_auto_desc:
+        "Check for and download updates in the background. Ask before installing.",
       behavior_manual: "Manual",
+      behavior_manual_desc: "Only check for updates when requested.",
       prompt_feedback: "Prompt for feedback",
       prompt_feedback_desc: "Show rare one-time prompts asking how new features are working.",
-      auto_download_updates: "Automatically download updates",
-      auto_download_updates_desc:
-        "Download {appName} updates in the background so they are ready to install.",
       check_notifications: "Check for notifications",
       check_notifications_desc:
         "Periodically ping Yaak servers to check for relevant notifications.",

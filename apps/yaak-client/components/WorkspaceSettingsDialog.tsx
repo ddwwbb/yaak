@@ -23,6 +23,7 @@ import { SettingsList, SettingsSection } from "./core/SettingRow";
 import { TabContent, Tabs } from "./core/Tabs/Tabs";
 import { DnsOverridesEditor } from "./DnsOverridesEditor";
 import { HeadersEditor } from "./HeadersEditor";
+import { UrlParametersEditor } from "./UrlParameterEditor";
 import { HttpAuthenticationEditor } from "./HttpAuthenticationEditor";
 import { MarkdownEditor } from "./MarkdownEditor";
 import { ModelSettingsEditor } from "./ModelSettingsEditor";
@@ -38,6 +39,7 @@ interface Props {
 const TAB_AUTH = "auth";
 const TAB_DNS = "dns";
 const TAB_HEADERS = "headers";
+const TAB_PARAMS = "params";
 const TAB_GENERAL = "general";
 const TAB_SETTINGS = "settings";
 
@@ -45,6 +47,7 @@ export type WorkspaceSettingsTab =
   | typeof TAB_AUTH
   | typeof TAB_DNS
   | typeof TAB_HEADERS
+  | typeof TAB_PARAMS
   | typeof TAB_GENERAL
   | typeof TAB_SETTINGS;
 
@@ -83,6 +86,13 @@ export function WorkspaceSettingsDialog({ workspaceId, hide, tab }: Props) {
           value: TAB_SETTINGS,
           label: t("workspaces.settings_tab"),
         },
+        {
+          value: TAB_PARAMS,
+          label: "Params",
+          rightSlot: (
+            <CountBadge count={(workspace.urlParameters ?? []).filter((p) => p.name).length} />
+          ),
+        },
         ...headersTab,
         ...authTab,
         {
@@ -98,6 +108,15 @@ export function WorkspaceSettingsDialog({ workspaceId, hide, tab }: Props) {
     >
       <TabContent value={TAB_AUTH} className="overflow-y-auto h-full px-4">
         <HttpAuthenticationEditor model={workspace} />
+      </TabContent>
+      <TabContent value={TAB_PARAMS} className="overflow-y-auto h-full px-4">
+        <UrlParametersEditor
+          model={workspace}
+          pairs={workspace.urlParameters ?? []}
+          forceUpdateKey={workspace.id}
+          stateKey={`params.${workspace.id}`}
+          onChange={(urlParameters) => patchModel(workspace, { urlParameters })}
+        />
       </TabContent>
       <TabContent value={TAB_HEADERS} className="overflow-y-auto h-full px-4">
         <HeadersEditor

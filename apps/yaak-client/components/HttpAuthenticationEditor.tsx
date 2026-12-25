@@ -13,6 +13,7 @@ import { openWorkspaceSettings } from "../commands/openWorkspaceSettings";
 import { useAuthDropdownOptions } from "../hooks/useAuthTab";
 import { useHttpAuthenticationConfig } from "../hooks/useHttpAuthenticationConfig";
 import { useInheritedAuthentication } from "../hooks/useInheritedAuthentication";
+import { useRequestUpdateKey } from "../hooks/useRequestUpdateKey";
 import { useRenderTemplate } from "../hooks/useRenderTemplate";
 import { useTranslation } from "../lib/i18n";
 import { resolvedModelName } from "../lib/resolvedModelName";
@@ -32,6 +33,8 @@ interface Props {
 export function HttpAuthenticationEditor({ model }: Props) {
   const { t } = useTranslation();
   const inheritedAuth = useInheritedAuthentication(model);
+  // Load, Back and edits from elsewhere replace the credentials under open inputs
+  const forceUpdateKey = useRequestUpdateKey(model.id);
   const authConfig = useHttpAuthenticationConfig(
     model.authenticationType,
     model.authentication,
@@ -160,6 +163,7 @@ export function HttpAuthenticationEditor({ model }: Props) {
             <AuthenticationDisabledInput
               className="w-full"
               stateKey={`auth.${model.id}.dynamic`}
+              forceUpdateKey={forceUpdateKey}
               value={model.authentication.disabled}
               onChange={(v) => handleChange({ ...model.authentication, disabled: v })}
             />
@@ -171,6 +175,7 @@ export function HttpAuthenticationEditor({ model }: Props) {
         autocompleteVariables
         autocompleteFunctions
         stateKey={`auth.${model.id}.${model.authenticationType}`}
+        forceUpdateKey={forceUpdateKey}
         inputs={authConfig.data?.args ?? []}
         data={model.authentication}
         onChange={handleChange}
@@ -209,11 +214,13 @@ function AuthenticationDisabledInput({
   value,
   onChange,
   stateKey,
+  forceUpdateKey,
   className,
 }: {
   value: string;
   onChange: InputProps["onChange"];
   stateKey: string;
+  forceUpdateKey: string;
   className?: string;
 }) {
   const { t } = useTranslation();
@@ -247,6 +254,7 @@ function AuthenticationDisabledInput({
       autocompleteVariables
       onChange={onChange}
       stateKey={stateKey}
+      forceUpdateKey={forceUpdateKey}
     />
   );
 }

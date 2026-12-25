@@ -61,7 +61,6 @@ jobs:
             args: '--config ./tauri.release.conf.json --config ''{"build":{"features":["updater","license","wry"]}}'''
             yaak_arch: "x64"
             os: "windows"
-            runtime: "wry"
             targets: ""
 
           # macOS ARM64 (Apple Silicon)
@@ -69,7 +68,6 @@ jobs:
             args: '--target aarch64-apple-darwin --config ./tauri.release.conf.json --config ''{"build":{"features":["updater","license","wry"]}}'''
             yaak_arch: "arm64"
             os: "macos"
-            runtime: "wry"
             targets: "aarch64-apple-darwin"
 
     runs-on: ${{ matrix.platform }}
@@ -222,10 +220,10 @@ jobs:
         env:
           RELEASE_TARGET: ${{ matrix.targets }}
           RELEASE_PLATFORM: ${{ matrix.platform }}
-          RELEASE_RUNTIME: ${{ matrix.runtime }}
           RELEASE_ARCH: ${{ matrix.yaak_arch }}
           RELEASE_ARGS: ${{ matrix.args }}
 
+      # Build a per-machine NSIS installer for enterprise deployment (PDQ, SCCM, Intune)
       - name: Build and upload machine-wide installer (Windows only)
         if: matrix.os == 'windows' && env.AZURE_CLIENT_ID != ''
         shell: pwsh

@@ -14,7 +14,7 @@ import type { TabItem, TabsRef } from "../tabs/Tabs";
 import { TabContent, Tabs } from "../tabs/Tabs";
 import { FormMultipartEditor } from "./FormMultipartEditor";
 import { FormUrlencodedEditor } from "./FormUrlencodedEditor";
-import { HeadersEditor } from "./HeadersEditor";
+import { HeadersEditor, type HeadersEditorInherited } from "./HeadersEditor";
 import type { ExtraPaneTab } from "./HttpResponsePaneView";
 import { JsonBodyEditor } from "./JsonBodyEditor";
 import { RequestBodyViewer } from "./RequestBodyViewer";
@@ -89,6 +89,7 @@ export interface HttpRequestPaneViewProps {
 
   /** Parameters to edit, when the app derives more than the request's own (path placeholders) */
   urlParameterPairs?: EditablePair[];
+  inheritedParameterCount?: number;
   urlParametersForceUpdateKey?: string;
   onUrlParametersChange?: PairEditorProps["onChange"];
   onUrlParametersRef?: (handle: PairEditorHandle) => void;
@@ -123,8 +124,6 @@ export interface HttpRequestPaneViewProps {
   onTabChange?: (tab: string) => void;
 }
 
-type HeadersEditorInherited = { name: string; value: string; enabled?: boolean; id?: string }[];
-
 /** Yaak's request pane: the URL bar over Body, Params, Headers and Auth tabs */
 export function HttpRequestPaneView({
   request,
@@ -157,6 +156,7 @@ export function HttpRequestPaneView({
   onSendJsonCommentsChange,
   jsonNoticeStorageKey,
   urlParameterPairs,
+  inheritedParameterCount = 0,
   urlParametersForceUpdateKey,
   onUrlParametersChange,
   onUrlParametersRef,
@@ -200,7 +200,7 @@ export function HttpRequestPaneView({
       },
       {
         value: REQUEST_TAB_PARAMS,
-        rightSlot: <CountBadge count={paramPairs.length} />,
+        rightSlot: <CountBadge count={paramPairs.length + inheritedParameterCount} />,
         label: t("request.tabs.params", undefined, "Params"),
       },
       ...(headersTabs ?? [
@@ -229,6 +229,7 @@ export function HttpRequestPaneView({
       headerCount,
       headersTabs,
       numParams,
+      inheritedParameterCount,
       paramPairs.length,
       request.auth,
       request.bodyType,
